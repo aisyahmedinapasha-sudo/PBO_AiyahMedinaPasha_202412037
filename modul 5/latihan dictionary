@@ -1,0 +1,78 @@
+# Program Manajemen Data Pelanggan
+# Class Pelanggan
+class Pelanggan:
+    def __init__(self, id_pelanggan, nama, email):
+        self.id_pelanggan = id_pelanggan
+        self.nama = nama
+        self.email = email
+
+    def info(self):
+        return f"{self.id_pelanggan} | {self.nama} | {self.email}"
+
+
+# Dictionary untuk menyimpan objek pelanggan
+data_pelanggan = {}
+
+
+# Fungsi menambah pelanggan
+def tambah_pelanggan(id_pelanggan, nama, email):
+    if id_pelanggan in data_pelanggan:
+        print("ID pelanggan sudah terdaftar!")
+    else:
+        data_pelanggan[id_pelanggan] = Pelanggan(
+            id_pelanggan, nama, email
+        )
+        print("Pelanggan berhasil ditambahkan.")
+
+
+# Fungsi menghapus pelanggan
+def hapus_pelanggan(id_pelanggan):
+    if id_pelanggan in data_pelanggan:
+        del data_pelanggan[id_pelanggan]
+        print("Pelanggan berhasil dihapus.")
+    else:
+        print("ID pelanggan tidak ditemukan.")
+
+
+# Fungsi mencari pelanggan
+def cari_pelanggan(id_pelanggan):
+    if id_pelanggan in data_pelanggan:
+        return data_pelanggan[id_pelanggan]
+    else:
+        return None
+
+
+# Menampilkan seluruh daftar pelanggan
+def tampilkan_semua_pelanggan():
+    print("\n=== Daftar Pelanggan ===")
+    if not data_pelanggan:
+        print("Data pelanggan masih kosong.")
+    else:
+        for pelanggan in data_pelanggan.values():
+            print(pelanggan.info())
+
+# Program utama
+if __name__ == "__main__":
+    # Menambah data pelanggan
+    tambah_pelanggan("P001", "Novri", "Novri@email.com")
+    tambah_pelanggan("P002", "Dila", "Dila@email.com")
+    tambah_pelanggan("P003", "Icha", "Icha@email.com")
+
+    # Menampilkan semua pelanggan
+    tampilkan_semua_pelanggan()
+
+    # Mencari pelanggan
+    print("\n=== Cari Pelanggan ===")
+    hasil = cari_pelanggan("P002")
+    if hasil:
+        print("Pelanggan ditemukan:")
+        print(hasil.info())
+    else:
+        print("Pelanggan tidak ditemukan.")
+
+    # Menghapus pelanggan
+    print("\n=== Hapus Pelanggan ===")
+    hapus_pelanggan("P001")
+
+    # Menampilkan ulang daftar pelanggan
+    tampilkan_semua_pelanggan()

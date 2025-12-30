@@ -1,0 +1,187 @@
+import tkinter as tk
+from tkinter import ttk, messagebox, filedialog
+
+# CLASS MAHASISWA (OOP)
+class Mahasiswa:
+    def __init__(self, nim, nama, jurusan, ipk):
+        self.nim = nim
+        self.nama = nama
+        self.jurusan = jurusan
+        self.ipk = float(ipk)
+
+    def info(self):
+        return f"{self.nim} | {self.nama} | {self.jurusan} | {self.ipk}"
+
+    def update_ipk(self, ipk_baru):
+        self.ipk = float(ipk_baru)
+
+# APLIKASI GUI
+class AppMahasiswa:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Sistem Manajemen Mahasiswa")
+
+        self.data_mahasiswa = {}  # dictionary: nim -> objek Mahasiswa
+
+        self.buat_gui()
+
+    # GUI
+    def buat_gui(self):
+        # FRAME INPUT
+        frame_input = tk.LabelFrame(self.root, text="Input Data Mahasiswa")
+        frame_input.pack(padx=10, pady=5, fill="x")
+
+        tk.Label(frame_input, text="NIM").grid(row=0, column=0)
+        tk.Label(frame_input, text="Nama").grid(row=1, column=0)
+        tk.Label(frame_input, text="Jurusan").grid(row=2, column=0)
+        tk.Label(frame_input, text="IPK").grid(row=3, column=0)
+
+        self.ent_nim = tk.Entry(frame_input)
+        self.ent_nama = tk.Entry(frame_input)
+        self.ent_jurusan = tk.Entry(frame_input)
+        self.ent_ipk = tk.Entry(frame_input)
+
+        self.ent_nim.grid(row=0, column=1)
+        self.ent_nama.grid(row=1, column=1)
+        self.ent_jurusan.grid(row=2, column=1)
+        self.ent_ipk.grid(row=3, column=1)
+
+        # BUTTON CRUD
+        frame_btn = tk.Frame(self.root)
+        frame_btn.pack(pady=5)
+
+        tk.Button(frame_btn, text="Tambah", width=12, command=self.tambah).grid(row=0, column=0)
+        tk.Button(frame_btn, text="Update IPK", width=12, command=self.update_ipk).grid(row=0, column=1)
+        tk.Button(frame_btn, text="Hapus", width=12, command=self.hapus).grid(row=0, column=2)
+        tk.Button(frame_btn, text="Export", width=12, command=self.export).grid(row=0, column=3)
+
+        # SEARCH & FILTER
+        frame_search = tk.Frame(self.root)
+        frame_search.pack(pady=5)
+
+        tk.Label(frame_search, text="Cari (NIM/Nama):").grid(row=0, column=0)
+        self.ent_cari = tk.Entry(frame_search)
+        self.ent_cari.grid(row=0, column=1)
+        tk.Button(frame_search, text="Cari", command=self.cari).grid(row=0, column=2)
+
+        tk.Label(frame_search, text="Filter Jurusan:").grid(row=0, column=3)
+        self.ent_filter = tk.Entry(frame_search)
+        self.ent_filter.grid(row=0, column=4)
+        tk.Button(frame_search, text="Filter", command=self.filter_jurusan).grid(row=0, column=5)
+        tk.Button(frame_search, text="Reset", command=self.tampilkan_semua).grid(row=0, column=6)
+
+        # TREEVIEW
+        self.tree = ttk.Treeview(self.root, columns=("NIM", "Nama", "Jurusan", "IPK"), show="headings")
+        self.tree.heading("NIM", text="NIM")
+        self.tree.heading("Nama", text="Nama")
+        self.tree.heading("Jurusan", text="Jurusan")
+        self.tree.heading("IPK", text="IPK")
+        self.tree.pack(padx=10, pady=5, fill="both", expand=True)
+
+        # STATISTIK
+        frame_stat = tk.Frame(self.root)
+        frame_stat.pack(pady=5)
+
+        tk.Button(frame_stat, text="Rata-rata IPK", command=self.rata_ipk).grid(row=0, column=0)
+        tk.Button(frame_stat, text="IPK Tertinggi", command=self.ipk_tertinggi).grid(row=0, column=1)
+
+    # FUNGSI CRUD
+    def validasi(self):
+        if not self.ent_nim.get() or not self.ent_nama.get():
+            messagebox.showerror("Error", "NIM dan Nama wajib diisi")
+            return False
+        try:
+            ipk = float(self.ent_ipk.get())
+            if ipk < 0 or ipk > 4:
+                raise ValueError
+        except:
+            messagebox.showerror("Error", "IPK harus angka 0 - 4")
+            return False
+        return True
+
+    def tambah(self):
+        if not self.validasi():
+            return
+
+        nim = self.ent_nim.get()
+        if nim in self.data_mahasiswa:
+            messagebox.showerror("Error", "NIM sudah terdaftar")
+            return
+
+        mhs = Mahasiswa(
+            nim,
+            self.ent_nama.get(),
+            self.ent_jurusan.get(),
+            self.ent_ipk.get()
+        )
+        self.data_mahasiswa[nim] = mhs
+        self.tampilkan_semua()
+        messagebox.showinfo("Sukses", "Data mahasiswa ditambahkan")
+
+    def update_ipk(self):
+        nim = self.ent_nim.get()
+        if nim not in self.data_mahasiswa:
+            messagebox.showerror("Error", "Data tidak ditemukan")
+            return
+        try:
+            self.data_mahasiswa[nim].update_ipk(self.ent_ipk.get())
+            self.tampilkan_semua()
+            messagebox.showinfo("Sukses", "IPK berhasil diperbarui")
+        except:
+            messagebox.showerror("Error", "IPK tidak valid")
+
+    def hapus(self):
+        nim = self.ent_nim.get()
+        if nim in self.data_mahasiswa:
+            del self.data_mahasiswa[nim]
+            self.tampilkan_semua()
+            messagebox.showinfo("Sukses", "Data dihapus")
+        else:
+            messagebox.showerror("Error", "Data tidak ditemukan")
+
+    # SEARCH, FILTER, DISPLAY
+    def tampilkan_semua(self):
+        self.tree.delete(*self.tree.get_children())
+        for mhs in self.data_mahasiswa.values():
+            self.tree.insert("", "end", values=(mhs.nim, mhs.nama, mhs.jurusan, mhs.ipk))
+
+    def cari(self):
+        keyword = self.ent_cari.get().lower()
+        self.tree.delete(*self.tree.get_children())
+        for mhs in self.data_mahasiswa.values():
+            if keyword in mhs.nim.lower() or keyword in mhs.nama.lower():
+                self.tree.insert("", "end", values=(mhs.nim, mhs.nama, mhs.jurusan, mhs.ipk))
+
+    def filter_jurusan(self):
+        jur = self.ent_filter.get().lower()
+        self.tree.delete(*self.tree.get_children())
+        for mhs in self.data_mahasiswa.values():
+            if jur in mhs.jurusan.lower():
+                self.tree.insert("", "end", values=(mhs.nim, mhs.nama, mhs.jurusan, mhs.ipk))
+
+    # FITUR TAMBAHAN
+    def rata_ipk(self):
+        if not self.data_mahasiswa:
+            return
+        rata = sum(m.ipk for m in self.data_mahasiswa.values()) / len(self.data_mahasiswa)
+        messagebox.showinfo("Rata-rata IPK", f"Rata-rata IPK: {rata:.2f}")
+
+    def ipk_tertinggi(self):
+        if not self.data_mahasiswa:
+            return
+        mhs = max(self.data_mahasiswa.values(), key=lambda x: x.ipk)
+        messagebox.showinfo("IPK Tertinggi", mhs.info())
+
+    def export(self):
+        file = filedialog.asksaveasfilename(defaultextension=".txt")
+        if file:
+            with open(file, "w") as f:
+                for mhs in self.data_mahasiswa.values():
+                    f.write(mhs.info() + "\n")
+            messagebox.showinfo("Sukses", "Data berhasil diexport")
+
+# MAIN PROGRAM
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = AppMahasiswa(root)
+    root.mainloop()
