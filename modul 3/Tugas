@@ -1,0 +1,39 @@
+class Karyawan:
+    def __init__(self, nama, gaji_pokok):
+        self.nama = nama
+        self.gaji_pokok = gaji_pokok
+    def info_gaji(self):
+        return f"{self.nama} - Gaji: {self.gaji_pokok}"
+
+class Manager(Karyawan):
+    def __init__(self, nama, gaji_pokok, tunjangan):
+        super().__init__(nama, gaji_pokok)
+        self.tunjangan = tunjangan
+    def info_gaji(self):
+        return f"Manager {self.nama} - Total: {self.gaji_pokok + self.tunjangan}"
+
+class Programmer(Karyawan):
+    def __init__(self, nama, gaji_pokok, bonus):
+        super().__init__(nama, gaji_pokok)
+        self.bonus = bonus
+    def info_gaji(self):
+        return f"Programmer {self.nama} - Total: {self.gaji_pokok + self.bonus}"
+
+class Departemen:
+    def __init__(self):
+        self.karyawan = []
+    def tambah(self, k):
+        self.karyawan.append(k)
+    def tampil(self):
+        for k in self.karyawan:
+            print(k.info_gaji())
+
+# Instansi & Output
+dep = Departemen()
+dep.tambah(Manager("Aisyah", 6000000, 2000000))
+dep.tambah(Programmer("Rama", 4800000, 800000))
+dep.tampil()
+
+
+
+

@@ -1,0 +1,159 @@
+# ==========================
+# CLASS BUKU
+# ==========================
+class Buku:
+    def __init__(self, judul, penulis, kode_buku, stok, lokasi_rak):
+        self.judul = judul
+        self.penulis = penulis
+        self.kode_buku = kode_buku
+        self._stok = stok                       
+        self.__lokasi_rak = lokasi_rak          
+
+    # Getter lokasi rak
+    def get_lokasi_rak(self):
+        return self.__lokasi_rak
+
+    # Setter lokasi rak
+    def set_lokasi_rak(self, lokasi_baru):
+        self.__lokasi_rak = lokasi_baru
+
+    # Tambah stok
+    def tambah_stok(self, jumlah):
+        self._stok += jumlah
+
+    # Kurangi stok
+    def kurangi_stok(self, jumlah):
+        if self._stok >= jumlah:
+            self._stok -= jumlah
+            return True
+        return False
+
+    # Info buku
+    def info_buku(self):
+        return f"{self.judul} | Penulis: {self.penulis} | Kode: {self.kode_buku} | Stok: {self._stok} | Rak: {self.get_lokasi_rak()}"
+
+
+# ==========================
+# CLASS PEMINJAMAN
+# ==========================
+class Peminjaman:
+    def __init__(self, kode_buku, tanggal_pinjam, tanggal_kembali, status):
+        self.kode_buku = kode_buku
+        self.tanggal_pinjam = tanggal_pinjam
+        self.tanggal_kembali = tanggal_kembali
+        self.status = status   # "Dipinjam" / "Dikembalikan"
+
+    def info_peminjaman(self):
+        return f"[{self.kode_buku}] Pinjam: {self.tanggal_pinjam} | Kembali: {self.tanggal_kembali} | Status: {self.status}"
+
+
+# ==========================
+# CLASS ANGGOTA
+# ==========================
+class Anggota:
+    def __init__(self, id_anggota, nama):
+        self.id_anggota = id_anggota
+        self.nama = nama
+        self._maks_pinjam = 3                 # protected
+        self.__status_aktif = True            # private
+        self.daftar_peminjaman = []           # aggregation (list Peminjaman)
+
+    # Getter status aktif
+    def get_status(self):
+        return self.__status_aktif
+
+    # Setter status aktif
+    def set_status(self, aktif):
+        self.__status_aktif = aktif
+
+    # Method pinjam buku
+    def pinjam_buku(self, buku: Buku, tanggal_pinjam):
+        if not self.__status_aktif:
+            print("Anggota tidak aktif!")
+            return
+
+        if len(self.daftar_peminjaman) >= self._maks_pinjam:
+            print("Melebihi batas maksimum peminjaman!")
+            return
+
+        if buku.kurangi_stok(1):   # berhasil
+            peminjaman = Peminjaman(
+                buku.kode_buku, tanggal_pinjam, "-", "Dipinjam"
+            )
+            self.daftar_peminjaman.append(peminjaman)
+        else:
+            print("Stok buku habis!")
+
+    # Method kembalikan buku
+    def kembalikan_buku(self, buku: Buku, tanggal_kembali):
+        for p in self.daftar_peminjaman:
+            if p.kode_buku == buku.kode_buku and p.status == "Dipinjam":
+                p.status = "Dikembalikan"
+                p.tanggal_kembali = tanggal_kembali
+                buku.tambah_stok(1)
+                return
+        print("Buku tidak ditemukan dalam daftar pinjaman!")
+
+    def info_anggota(self):
+        return f"Anggota: {self.nama} (ID: {self.id_anggota}) | Status: {'Aktif' if self.get_status() else 'Nonaktif'}"
+
+
+# ==========================
+# CLASS PERPUSTAKAAN (COMPOSITION)
+# ==========================
+class Perpustakaan:
+    def __init__(self, nama):
+        self.nama = nama
+        self.buku_list = []   # Perpustakaan memiliki Buku (composition)
+
+    def tambah_buku(self, buku):
+        self.buku_list.append(buku)
+
+
+# ==========================
+# DEMONSTRASI (Instansiasi)
+# ==========================
+# 1. Buat perpustakaan
+perpus = Perpustakaan("Perpustakaan Pusat")
+
+# Buat 3 buku
+b1 = Buku("Pemrograman Python", "Andi", "B001", 3, "Rak A1")
+b2 = Buku("Basis Data", "Budi", "B002", 2, "Rak B1")
+b3 = Buku("Algoritma", "Cici", "B003", 1, "Rak C1")
+
+perpus.tambah_buku(b1)
+perpus.tambah_buku(b2)
+perpus.tambah_buku(b3)
+
+# Buat 2 anggota
+a1 = Anggota("A01", "dila")
+a2 = Anggota("A02", "icha")
+
+# Anggota 1 pinjam 2 buku
+a1.pinjam_buku(b1, "2025-11-26")
+a1.pinjam_buku(b2, "2025-11-26")
+
+# Anggota 2 pinjam 1 buku
+a2.pinjam_buku(b3, "2025-11-26")
+
+# Pengembalian buku
+a1.kembalikan_buku(b1, "2025-11-27")
+
+# ==========================
+# OUTPUT DEMONSTRASI
+# ==========================
+print("=== INFORMASI BUKU ===")
+for b in perpus.buku_list:
+    print(b.info_buku())
+
+print("\n=== INFORMASI ANGGOTA ===")
+print(a1.info_anggota())
+print(a2.info_anggota())
+
+print("\n=== DAFTAR PEMINJAMAN ANGGOTA 1 ===")
+for p in a1.daftar_peminjaman:
+    print(p.info_peminjaman())
+
+print("\n=== DAFTAR PEMINJAMAN ANGGOTA 2 ===")
+for p in a2.daftar_peminjaman:
+    print(p.info_peminjaman())

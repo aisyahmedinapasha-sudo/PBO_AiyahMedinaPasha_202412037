@@ -1,0 +1,49 @@
+class ManajerInventori:
+    def __init__(self):
+        self.inventori = {}
+
+    def tambah_barang(self, nama, jumlah):
+        if jumlah <= 0:
+            return "Jumlah harus lebih dari 0."
+
+        if nama in self.inventori:
+            self.inventori[nama] += jumlah
+        else:
+            self.inventori[nama] = jumlah
+
+        return f"Stok {nama} bertambah {jumlah}. Total: {self.inventori[nama]}"
+
+    def hapus_barang(self, nama, jumlah):
+        if nama not in self.inventori:
+            return f"Barang {nama} tidak ditemukan."
+
+        if jumlah <= 0:
+            return "Jumlah harus lebih dari 0."
+
+        if jumlah > self.inventori[nama]:
+            return f"Stok tidak cukup! Stok {nama} saat ini: {self.inventori[nama]}"
+
+        self.inventori[nama] -= jumlah
+
+        if self.inventori[nama] == 0:
+            del self.inventori[nama]
+            return f"Stok {nama} dikurangi {jumlah}. Sekarang stok habis dan barang dihapus."
+
+        return f"Stok {nama} berkurang {jumlah}. Sisa stok: {self.inventori[nama]}"
+
+
+# ===========================
+#  BAGIAN YANG MENAMPILKAN OUTPUT
+# ===========================
+
+manajer = ManajerInventori()
+
+print(manajer.tambah_barang("Laptop", 10))
+print(manajer.tambah_barang("Laptop", 5))
+print(manajer.hapus_barang("Laptop", 8))
+print(manajer.hapus_barang("Laptop", 20))   # stok tidak cukup
+
+  
+
+
+

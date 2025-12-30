@@ -1,0 +1,15 @@
+class Dosen:
+    def __init__(self, nama, nidn):
+        self.nama = nama
+        self.nidn = nidn
+
+    def info_dosen(self):
+        return f"Dosen: {self.nama}, NIDN: {self.nidn}"
+
+
+# Contoh penggunaan
+dosen1 = Dosen("Ir.abadi", "123456789")
+dosen2 = Dosen("Prof. Siti Rahma", "987654321")
+
+print(dosen1.info_dosen())
+print(dosen2.info_dosen())

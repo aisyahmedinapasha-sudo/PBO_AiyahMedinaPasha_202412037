@@ -1,0 +1,24 @@
+class Person:
+    def __init__(self, nama, umur):
+        self.nama = nama
+        self.umur = umur
+
+    def info(self):
+        return f"{self.nama}, {self.umur} tahun"
+
+
+class Mahasiswa(Person):
+    def __init__(self, nama, umur, nim):
+        super().__init__(nama, umur)
+        self.nim = nim
+
+    def info(self):
+        return f"{self.nama}, {self.umur} tahun, NIM {self.nim}"
+
+
+p = Person("Aisyah", 20)
+m = Mahasiswa("Novri", 19, "2304111001")
+
+print(p.info())
+print(m.info())
+

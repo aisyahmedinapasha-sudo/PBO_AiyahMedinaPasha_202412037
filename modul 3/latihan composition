@@ -1,0 +1,15 @@
+# Class Penulis
+class Penulis:
+    def __init__(self, nama):
+        self.nama = nama
+
+# Class Buku (composition - Buku memiliki Penulis)
+class Buku:
+    def __init__(self, judul, nama_penulis):
+        self.judul = judul
+        self.penulis = Penulis(nama_penulis)   # composition
+
+# Demonstrasi akses data penulis
+b1 = Buku("Laskar Pelangi", "Andrea Hirata")
+print("Judul Buku :", b1.judul)
+print("Nama Penulis :", b1.penulis.nama)

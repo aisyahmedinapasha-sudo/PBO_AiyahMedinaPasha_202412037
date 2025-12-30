@@ -1,0 +1,35 @@
+def operasi():
+    print("1. Pembagian\n2. Perkalian")
+    opsi = input("Pilih (1/2): ").strip()
+    x = input("Angka 1: ").strip()
+    y = input("Angka 2: ").strip()
+
+    try:
+        if x == "" or y == "":
+            raise ValueError("Input tidak boleh kosong!")
+
+        a, b = float(x), float(y)
+
+        if a < 0 or b < 0:
+            raise ValueError("Hanya angka positif yang diperbolehkan!")
+
+        if opsi == "1":
+            hasil = a / b
+        elif opsi == "2":
+            hasil = a * b
+        else:
+            raise ValueError("Pilihan harus 1 atau 2.")
+
+    except ZeroDivisionError:
+        print("Error: Penyebut tidak boleh nol!")
+    except ValueError as ve:
+        print("Error:", ve)
+    except Exception as e:
+        print("Kesalahan lain:", e)
+    else:
+        print("Hasil:", hasil)
+    finally:
+        print("Selesai memproses input.")
+
+
+operasi()

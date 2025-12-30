@@ -1,0 +1,49 @@
+class ManajerInventori:
+    def __init__(self):
+        # Menyimpan data inventori dalam bentuk dictionary
+        self.inventori = {}
+
+    
+    def tambah_barang(self, nama, jumlah):
+        if jumlah > 0:
+            if nama in self.inventori:
+                self.inventori[nama] += jumlah
+            else:
+                self.inventori[nama] = jumlah
+            return f"Berhasil menambah {jumlah} stok {nama}. Total: {self.inventori[nama]}"
+        return "Jumlah harus positif"
+
+    def hapus_barang(self, nama, jumlah):
+        if nama not in self.inventori:
+            return f"Barang {nama} tidak ditemukan"
+
+        if 0 < jumlah <= self.inventori[nama]:
+            self.inventori[nama] -= jumlah
+            return f"Berhasil mengurangi {jumlah} stok {nama}. Sisa: {self.inventori[nama]}"
+        return "Jumlah tidak valid atau stok tidak cukup"
+
+
+    def lihat_inventori(self):
+        if not self.inventori:
+            return "Inventori kosong"
+        
+        data = "=== DATA INVENTORI ===\n"
+        for barang, stok in self.inventori.items():
+            data += f"{barang}: {stok}\n"
+        return data
+   
+
+
+
+# --------------------------------------------------
+#  Demonstrasi penggunaan class
+# --------------------------------------------------
+
+manajer = ManajerInventori()
+
+print(manajer.tambah_barang("Laptop", 10))
+print(manajer.tambah_barang("Mouse", 25))
+print(manajer.hapus_barang("Laptop", 3))
+print(manajer.hapus_barang("Mouse", 5))
+print(manajer.lihat_inventori())
+

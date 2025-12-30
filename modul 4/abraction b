@@ -1,0 +1,10 @@
+def luas(self):
+        return self.panjang * self.lebar
+
+    def keliling(self):
+        return 2 * (self.panjang + self.lebar)
+
+
+# Contoh penggunaan
+l = Lingkaran(5)
+l = luas(4, 3)

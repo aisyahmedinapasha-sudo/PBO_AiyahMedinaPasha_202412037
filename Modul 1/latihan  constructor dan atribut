@@ -1,0 +1,19 @@
+class Kendaraan:
+    # Class attribute
+    bahan_bakar = "Bensin"
+
+    def __init__(self, nama, jenis):
+        self.nama = nama
+        self.jenis = jenis
+
+    def info_kendaraan(self):
+        return f"{self.nama} adalah kendaraan jenis {self.jenis} dengan bahan bakar {Kendaraan.bahan_bakar}"
+
+
+# Contoh penggunaan
+kend1 = Kendaraan("Avanza", "Mobil")
+kend2 = Kendaraan("Beat", "Motor")
+
+print(kend1.info_kendaraan())
+print(kend2.info_kendaraan())
+print(f"Bahan bakar umum: {Kendaraan.bahan_bakar}")

@@ -1,0 +1,46 @@
+class Mahasiswa:
+    def __init__(self, nim, nama, semester, ipk):
+        self.nim = nim                  # public
+        self.nama = nama                # public
+        self._semester = semester       # protected
+        self.__ipk = ipk                # private
+
+    def get_ipk(self):
+        return self.__ipk
+
+    def set_ipk(self, value):
+        if 0.0 <= value <= 4.0:
+            self.__ipk = value
+        else:
+            raise ValueError("IPK harus antara 0.0 - 4.0")
+
+    def get_semester(self):
+        return self._semester
+    
+    def set_semester(self, value):
+        if value > 0:
+            self._semester = value
+        else:
+            raise ValueError("Semester harus lebih dari 0")
+
+# Membuat 2 objek Mahasiswa
+m1 = Mahasiswa("202412037", "Aisyah", 3, 3.45)
+m2 = Mahasiswa("202412051", "Alya", 2, 3.20)
+
+# Tampilkan sebelum perubahan
+print("=== DATA AWAL ===")
+print(m1.nim, m1.nama, m1.get_semester(), m1.get_ipk())
+print(m2.nim, m2.nama, m2.get_semester(), m2.get_ipk())
+
+# Mengubah semester dan IPK
+m1.set_semester(4)
+m1.set_ipk(3.80)
+
+m2.set_semester(3)
+m2.set_ipk(3.50)
+
+# Tampilkan setelah perubahan
+print("\n=== SETELAH PERUBAHAN ===")
+print(m1.nim, m1.nama, m1.get_semester(), m1.get_ipk())
+print(m2.nim, m2.nama, m2.get_semester(), m2.get_ipk())
+

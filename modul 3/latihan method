@@ -1,0 +1,20 @@
+import math
+
+class Bentuk:
+    def luas(self): return 0
+
+class Persegi(Bentuk):
+    def __init__(self, s): self.s = s
+    def luas(self): return self.s * self.s
+
+class Lingkaran(Bentuk):
+    def __init__(self, r): self.r = r
+    def luas(self): return math.pi * self.r * self.r
+
+persegi = Persegi(4)
+lingkaran = Lingkaran(7)
+
+print("Luas Persegi:", persegi.luas())
+print("Luas Lingkaran:", lingkaran.luas())
+
+

@@ -1,0 +1,33 @@
+from abc import ABC, abstractmethod
+import math
+
+class Bentuk(ABC):
+    @abstractmethod
+    def luas(self): pass
+    @abstractmethod
+    def keliling(self): pass
+
+class Lingkaran(Bentuk):
+    def __init__(self, r): self.r = r
+    def luas(self): return math.pi * self.r**2
+    def keliling(self): return 2 * math.pi * self.r
+
+class PersegiPanjang(Bentuk):
+    def __init__(self, p, l, warna):
+        self.p, self.l, self.warna = p, l, warna
+    def luas(self): return self.p * self.l
+    def keliling(self): return 2 * (self.p + self.l)
+
+class Persegi(Bentuk):
+    def __init__(self, sisi): self.sisi = sisi
+    def luas(self): return self.sisi**2
+    def keliling(self): return 4 * self.sisi
+
+# Contoh penggunaan
+l = Lingkaran(5)
+pp = PersegiPanjang(4, 3, "Merah")
+ps = Persegi(6)
+
+print(l.luas(), l.keliling())
+print(pp.luas(), pp.keliling(), pp.warna)
+print(ps.luas(), ps.keliling())
